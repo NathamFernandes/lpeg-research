@@ -53,3 +53,10 @@ print(new_p:match(""))
 print(new_p:match("-11111"))
 print(new_p:match("-a"))
 print(new_p:match("a"))
+
+print(">> ordered choice")
+
+local ordered = (lpeg.P(1) - "o")^0 * lpeg.P("o") * lpeg.P("b")^-1 * "aaa"
+
+print(ordered:match("oaaa"))
+
