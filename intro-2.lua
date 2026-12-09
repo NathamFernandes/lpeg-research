@@ -18,7 +18,7 @@ print(p:match("  "))
 print("dois ou mais abc's")
 
 local p = lpeg.P("abc")^2;
-
+ 
 print(p:match("a"))
 print(p:match("abc"))
 print(p:match("aabc"))
