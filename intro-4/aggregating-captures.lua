@@ -32,15 +32,33 @@ print(anchored_match(patt, lista))
 -- -- Se deu match, #results > 0
 -- testar(#results > 0, table.concat(results, " "))
 
-print("> Simple arithmetic expression (+ e -)")
+print("> Arithmetic expression")
+
+local function add (a, b) return a + b end
+local function sub (a, b) return a - b end
+local function mul (a, b) return a * b end
+local function div (a, b) return a / b end
 
 local entrada = io.read()
 local num = (loc.digit^1 / tonumber) * spaces
-local opSoma = lpeg.C("+") * spaces
-local opSub = lpeg.C("-") * spaces 
-local operacoes = opSoma + opSub 
+local opA = lpeg.P("+") * lpeg.Cc(add) * spaces
+local opS = lpeg.P("-") * lpeg.Cc(sub) * spaces
+local opM = lpeg.P("*") * lpeg.Cc(mul) * spaces
+local opD = lpeg.P("/") * lpeg.Cc(div) * spaces
 
-local exp = lpeg.Ct(spaces * num * (operacoes * num)^0) / avaliador_1
+local function avaliador_1(lst)
+    local acc = lst[1]
+    for i = 2, #lst, 2 do
+        local op = lst[i]
+        acc = op(acc, lst[i + 1])
+    end
+    return acc
+end
+
+local term = lpeg.Ct(num * ((opM + opD) * num)^0) / avaliador_1
+local exp = lpeg.Ct(term * ((opA + opS) * term)^0) / avaliador_1
+
+exp = spaces * exp
 
 local resultado = anchored_match(exp, entrada)
 
