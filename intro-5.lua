@@ -13,4 +13,5 @@ local g = {
 }
 
 local p = lpeg.P(g)
-print(p:match("(() (a (b c)))"))
+p = p * -1
+print(p:match("a (() (a (b c)))"))
